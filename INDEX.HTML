@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+Lorenzo Flipping Lab — Arbitrage Dashboard
+:root{--bg:#0f0f0f;--sf:#1a1a1a;--br:#2a2a2a;--tx:#f0f0f0;--mu:#a0a0a0;--ac:#00d4ff;--gn:#00e676;--gd:#ffd700;--yl:#ffc107;--re:#ff5252;--res:rgba(255,82,82,0.12);--gns:rgba(0,230,118,0.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh;padding:24px 28px}
+.hw{max-width:1440px;margin:0 auto}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--br)}
+.hr{display:flex;align-items:center;gap:14px}
+.lg{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--ac),#005f87);display:flex;align-items:center;justify-content:center;font-size:22px}
+h1{font-size:22px;font-weight:700}
+.st{color:var(--mu);font-size:12px;display:flex;align-items:center;gap:6px}.st::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gn);box-shadow:0 0 8px var(--gn)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kc{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:18px 20px;transition:.2s}
+.kc:hover{border-color:var(--ac)}
+.kl{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.kv{font-size:26px;font-weight:800;color:var(--tx)}
+.kc:nth-child(1) .kv{color:var(--ac)}.kc:nth-child(2) .kv{color:var(--gn)}.kc:nth-child(3) .kv{color:var(--gd)}.kc:nth-child(4) .kv{color:var(--yl)}
+.ft{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px;padding:18px;background:var(--sf);border:1px solid var(--br);border-radius:12px;align-items:center}
+.ft select,.ft input,.ft button{background:#0f0f0f;border:1px solid var(--br);color:var(--tx);padding:9px 14px;border-radius:8px;font-size:13px;cursor:pointer}
+.ft button:hover,.ft select:hover{border-color:var(--ac)}
+.ft button.ac{background:var(--ac);color:#000;font-weight:600;border:none}
+td,th{padding:12px 14px;text-align:left;font-size:13px;border-bottom:1px solid var(--br)}
+th{color:var(--mu);font-weight:600;text-transform:uppercase;font-size:11px;cursor:pointer}
+th:hover{color:var(--ac)}
+tr:hover td{background:rgba(0,212,255,0.03)}
+td:last-child{text-align:right}
+.ro{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.rg{background:var(--gns);color:var(--gn)}.ry{background:rgba(255,193,7,0.12);color:var(--yl)}.rr{background:var(--res);color:var(--re)}
+.sc{display:inline-block;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;font-weight:800;font-size:12px}
+.s5{color:var(--gd);border:2px solid var(--gd)}.s4{color:var(--gn);border:2px solid var(--gn)}.s3{color:var(--ac);border:2px solid var(--ac)}
+.wb{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.wc{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:18px}
+.wc h3{color:var(--mu);font-size:11px;text-transform:uppercase;margin-bottom:8px}
+.wv{font-size:22px;font-weight:800;margin-bottom:4px}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.cb{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:18px;height:260px;position:relative}
+.cn{position:absolute;top:12px;left:18px;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.tb{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--br);border-radius:12px;overflow:hidden}
+.ch{position:fixed;bottom:24px;right:24px;z-index:999}
+.ch button{width:56px;height:56px;border-radius:50%;background:var(--ac);border:none;color:#000;font-size:24px;cursor:pointer;box-shadow:0 4px 20px rgba(0,212,255,0.3)}
+.cp{display:none;position:fixed;bottom:90px;right:24px;width:380px;height:500px;background:var(--sf);border:1px solid var(--br);border-radius:16px;overflow:hidden;flex-direction:column}
+.cp.o{display:flex}
+.chd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#111;border-bottom:1px solid var(--br)}
+.chd h4{margin:0;font-size:14px}.chd span{cursor:pointer;color:var(--mu)}
+.cm{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.4}
+.mu{align-self:flex-end;background:var(--ac);color:#000}
+.mb{align-self:flex-start;background:var(--br);color:var(--tx)}
+.cin{display:flex;padding:12px;border-top:1px solid var(--br);gap:8px}
+.cin input{flex:1;background:#0f0f0f;border:1px solid var(--br);color:var(--tx);padding:10px 14px;border-radius:8px}
+.cin button{background:var(--ac);border:none;color:#000;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.qr button{background:#1f1f1f;border:1px solid var(--br);color:var(--tx);padding:6px 12px;border-radius:16px;font-size:11px;cursor:pointer}
+.qr button:hover{border-color:var(--ac)}
+  
+    
+      🤖
+      
+        
+# Lorenzo Flipping Lab
+        AI Agents Active — 24/7 Arbitrage Engine
+      
+    
+  
+  
+  
+  
+    Last 7 DaysLast 30 DaysAll Time
+    All CategoriesSneakersStreetwearDesignerVintageElectronicsPokemonOne PieceTech
+    All Buy PlatformsVintedeBay
+    All Sell PlatformsVintedeBay
+    Min ROI: 0%
+    All Scores5 Stars4+ Stars3+ Stars
+    Sort: DateSort: ROI %Sort: Net ProfitSort: Score
+    Reset
+  
+  Profit by CategoryDeals by PlatformDaily Profit Trend
+  
+  💬
+  
+    
+#### 🤖 Arbitrage Assistant
+✕
+    Best deal today?Show SneakersSearch Nike Air MaxAnalyze opportunity
+    
+    Send
+  
+const ALL=[{id:1,date:'2026-06-15',product:'Nike Air Max 90',brand:'Nike',cat:'Sneakers',size:'EU 42',cond:'Very Good',bp:'Vinted',buy:28,sell:72,fee:9.53,ship:7,net:27.47,roi:98,score:5,lnk:'https://vinted.it'},{id:2,date:'2026-06-15',product:'Stone Island Patch Jacket',brand:'Stone Island',cat:'Streetwear',size:'L',cond:'Good',bp:'Vinted',buy:48,sell:125,fee:16.43,ship:7,net:53.57,roi:112,score:5,lnk:'https://vinted.it'},{id:3,date:'2026-06-15',product:'AirPods Pro 2nd Gen',brand:'Apple',cat:'Electronics',size:'N/A',cond:'Very Good',bp:'eBay',buy:55,sell:115,fee:0,ship:7,net:53,roi:96,score:5,lnk:'https://ebay.it'},{id:4,date:'2026-06-14',product:'Charizard Base Set PSA 9',brand:'Pokemon',cat:'Pokemon',size:'N/A',cond:'Like New',bp:'Vinted',buy:80,sell:210,fee:27.39,ship:4,net:98.61,roi:123,score:5,lnk:'https://vinted.it'},{id:5,date:'2026-06-14',product:'iPad Air M2 64GB',brand:'Apple',cat:'Tech',size:'N/A',cond:'Very Good',bp:'eBay',buy:320,sell:480,fee:0,ship:12,net:148,roi:46,score:4,lnk:'https://ebay.it'},{id:6,date:'2026-06-14',product:'Supreme Box Logo Hoodie',brand:'Supreme',cat:'Streetwear',size:'M',cond:'Good',bp:'Vinted',buy:65,sell:150,fee:19.65,ship:7,net:58.35,roi:90,score:4,lnk:'https://vinted.it'},{id:7,date:'2026-06-13',product:'Jordan 1 Mid Chicago',brand:'Nike',cat:'Sneakers',size:'EU 44',cond:'Good',bp:'Vinted',buy:42,sell:95,fee:12.56,ship:7,net:33.44,roi:80,score:4,lnk:'https://vinted.it'},{id:8,date:'2026-06-13',product:'One Piece TCG OP-08 Box',brand:'One Piece',cat:'One Piece',size:'N/A',cond:'New',bp:'Vinted',buy:90,sell:165,fee:21.59,ship:10,net:43.41,roi:48,score:4,lnk:'https://vinted.it'},{id:9,date:'2026-06-12',product:'Nintendo Switch OLED',brand:'Nintendo',cat:'Tech',size:'N/A',cond:'Very Good',bp:'eBay',buy:180,sell:310,fee:0,ship:12,net:118,roi:66,score:5,lnk:'https://ebay.it'},{id:10,date:'2026-06-12',product:'North Face Nuptse 1996',brand:'The North Face',cat:'Streetwear',size:'M',cond:'Very Good',bp:'Vinted',buy:45,sell:118,fee:15.52,ship:7,net:50.48,roi:112,score:5,lnk:'https://vinted.it'},{id:11,date:'2026-06-11',product:'Adidas Samba OG White',brand:'Adidas',cat:'Sneakers',size:'EU 42',cond:'New',bp:'Vinted',buy:42,sell:88,fee:11.65,ship:7,net:27.35,roi:65,score:3,lnk:'https://vinted.it'},{id:12,date:'2026-06-11',product:'iPhone 13 128GB',brand:'Apple',cat:'Tech',size:'N/A',cond:'Good',bp:'Vinted',buy:195,sell:340,fee:44.16,ship:10,net:90.84,roi:47,score:4,lnk:'https://vinted.it'},{id:13,date:'2026-06-10',product:'Vintage 90s Band Tee',brand:'Generic',cat:'Vintage',size:'L',cond:'Good',bp:'Vinted',buy:15,sell:45,fee:6.11,ship:6,net:17.89,roi:119,score:5,lnk:'https://vinted.it'},{id:14,date:'2026-06-10',product:'Lacoste Polo Vintage',brand:'Lacoste',cat:'Designer',size:'M',cond:'Very Good',bp:'Vinted',buy:10,sell:32,fee:4.43,ship:6,net:11.57,roi:116,score:4,lnk:'https://vinted.it'},{id:15,date:'2026-06-09',product:'New Balance 550 White',brand:'New Balance',cat:'Sneakers',size:'EU 41',cond:'Very Good',bp:'Vinted',buy:38,sell:78,fee:10.37,ship:7,net:22.63,roi:60,score:3,lnk:'https://vinted.it'}];
+let F=[...ALL],g1,g2,g3;
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('it-IT',{maximumFractionDigits:2});
+function kpi(){const t=F.length,p=F.reduce((a,c)=>a+c.net,0),r=F.length?F.reduce((a,c)=>a+c.roi,0)/F.length:0,m=Math.max(...F.map(x=>x.roi));el('kpi').innerHTML=[['Total Deals',t],['Total Profit','€'+fmt(p)],['Avg ROI',fmt(r)+'%'],['Best ROI',m+'%']].map(([l,v])=>`${l}${v}`).join('');}
+function top3(){const s=[...F].sort((a,b)=>b.roi-a.roi).slice(0,3);el('top3').innerHTML=s.map(d=>`
+### TOP OPPORTUNITY
+${d.roi}% ROI${d.product}Buy ${d.bp} €${d.buy} → Sell eBay €${d.sell}`).join('');}
+function rbad(v){return v>=100?'rg':v>=60?'rg':v>=35?'ry':'rr';}
+function tab(){const h=['Score','Product','Brand','Category','Size','Condition','Buy At','€ Buy','Sell At','€ Sell','Fee','Ship','NET','ROI%','Date','Action'];el('tbl').innerHTML=`${h.map(c=>`${c}`).join('')}${F.map(d=>`${d.score}[${d.product}](${d.lnk})${d.brand}${d.cat}${d.size}${d.cond}${d.bp}€${d.buy}eBay€${d.sell}€${d.fee}€${d.ship}€${fmt(d.net)}${d.roi}%${d.date}[BUY](${d.lnk})`).join('')}`;}
+function ch1(){const c={};F.forEach(d=>{c[d.cat]=(c[d.cat]||0)+d.net});const l=Object.keys(c),v=Object.values(c);if(g1)g1.destroy();g1=new Chart(el('c1'),{type:'bar',data:{labels:l,datasets:[{data:v,backgroundColor:'#00d4ff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{color:'#666'},grid:{color:'#222'}},x:{ticks:{color:'#666'},grid:{display:false}}}}});}
+function ch2(){const b={};F.forEach(d=>{b[d.bp]=(b[d.bp]||0)+1});if(g2)g2.destroy();g2=new Chart(el('c2'),{type:'doughnut',data:{labels:Object.keys(b),datasets:[{data:Object.values(b),backgroundColor:['#00d4ff','#ffd700']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#a0a0a0'}}}}});}
+function ch3(){const d={};F.forEach(x=>{d[x.date]=(d[x.date]||0)+x.net});const l=Object.keys(d).sort();if(g3)g3.destroy();g3=new Chart(el('c3'),{type:'line',data:{labels:l,datasets:[{data:l.map(k=>d[k]),borderColor:'#00d4ff',backgroundColor:'rgba(0,212,255,0.1)',fill:true,tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{color:'#666'},grid:{color:'#222'}},x:{ticks:{color:'#666'},grid:{display:false}}}}});}
+function fil(){F=ALL.filter(d=>{const r=parseInt(el('fd').value),bd=new Date(),rd=new Date(d.date),diff=(bd-rd)/(864e5);if(r<365&&diff>r)return!1;if(el('fc').value!=='All Categories'&&d.cat!==el('fc').value)return!1;if(el('fb').value!=='All Buy Platforms'&&d.bp!==el('fb').value)return!1;if(d.roib.roi-a.roi);else if(o.includes('Profit'))F.sort((a,b)=>b.net-a.net);else if(o.includes('Score'))F.sort((a,b)=>b.score-a.score);else F.sort((a,b)=>new Date(b.date)-new Date(a.date));el('frv').textContent='Min ROI: '+el('fr').value+'%';ren();}
+function ren(){kpi();top3();tab();ch1();ch2();ch3();}
+function reset(){el('fc').value='All Categories';el('fb').value='All Buy Platforms';el('fs').value='All Sell Platforms';el('fr').value=0;el('fx').value='All Scores';el('fo').value='Sort: Date';fil();}
+['fd','fc','fb','fs','fr','fx','fo'].forEach(id=>el(id).addEventListener('change',fil));
+function tog(){const w=el('cw');w.classList.toggle('o');}
+function add(t,x){const m=el('cm');const d=document.createElement('div');d.className='msg '+(x?'mu':'mb');d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;}
+function bot(q){const lo=q.toLowerCase();if(lo.includes('best')||lo.includes('top')){const b=[...ALL].sort((a,b)=>b.roi-a.roi)[0];return `Best deal: ${b.product} — ${b.roi}% ROI, €${b.net} net profit. Buy on ${b.bp} at €${b.buy}, sell eBay at €${b.sell}.`;}if(lo.includes('sneaker')){const s=ALL.filter(x=>x.cat==='Sneakers');return s.length?`Found ${s.length} sneakers. Best: ${s.sort((a,b)=>b.roi-a.roi)[0].product} at ${s[0].roi}% ROI.`:'No sneakers found.';}if(lo.includes('nike')){const n=ALL.filter(x=>x.brand==='Nike');return n.length?`Found ${n.length} Nike items. Best: ${n.sort((a,b)=>b.roi-a.roi)[0].product} at ${n[0].roi}% ROI.`:'No Nike found.';}if(lo.includes('analyze')){return 'Send me a product link or name and I will analyze: buy price, fees, shipping, net profit, and ROI. Minimum threshold: 35% net ROI or 20% for Tech.';}if(lo.includes('help')){return 'Commands: "best deal", "sneakers", "nike", "analyze", "tech", "pokemon"';}if(lo.includes('tech')){const t=ALL.filter(x=>x.cat==='Tech');return t.length?`Found ${t.length} Tech items. Best: ${t.sort((a,b)=>b.roi-a.roi)[0].product} at ${t[0].roi}% ROI.`:'No Tech found.';}if(lo.includes('pokemon')){const p=ALL.filter(x=>x.cat==='Pokemon');return p.length?`Found ${p.length} Pokemon items. Best: ${p.sort((a,b)=>b.roi-a.roi)[0].product} at ${p[0].roi}% ROI.`:'No Pokemon found.';}return `I see you said: "${q}". Try: "best deal", "show sneakers", "analyze", or "help".`;}
+function snd(){const v=el('ci').value.trim();if(!v)return;add(v,1);setTimeout(()=>add(bot(v),0),600);el('ci').value='';}
+function qs(t){el('ci').value=t;snd();}
+add('🤖 Arbitrage Assistant ready. Ask me anything.',0);
+ren();
